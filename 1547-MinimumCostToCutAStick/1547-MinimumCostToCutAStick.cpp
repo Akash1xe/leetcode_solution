@@ -1,0 +1,69 @@
+// Last updated: 12/23/2026, 10:37:12 PM
+class Solution {   // Define a class named Solution (required by LeetCode)
+
+public:            // Make functions public so they can be accessed
+
+    // Recursive function to compute minimum cost to cut stick 
+        // between indices i and j (in cuts array)
+            int F(int i, int j, vector<int>& cuts, vector<vector<int>>& dp) {
+            
+                    // Base case:
+                            // If there are no cuts left in this range (i crossed j),
+                                    // then no cost is needed
+                                            if (i > j) return 0;
+                                            
+                                                    // If this subproblem was already solved earlier,
+                                                            // return the stored answer (memoization)
+                                                                    if (dp[i][j] != -1) return dp[i][j];
+                                                                    
+                                                                            // Initialize minimum cost with very large value
+                                                                                    int mini = INT_MAX;
+                                                                                    
+                                                                                            // Try every possible cut position between i and j
+                                                                                                    // and assume that cut is made FIRST
+                                                                                                            for (int ind = i; ind <= j; ind++) {
+                                                                                                            
+                                                                                                                        // Cost of making current cut:
+                                                                                                                                    // Current stick length = cuts[j+1] - cuts[i-1]
+                                                                                                                                                // Because stick is between previous boundary and next boundary
+                                                                                                                                                            // Then add:
+                                                                                                                                                                        // 1) cost of solving left subproblem
+                                                                                                                                                                                    // 2) cost of solving right subproblem
+                                                                                                                                                                                                int cost = (cuts[j+1] - cuts[i-1])     // cost of current cut
+                                                                                                                                                                                                                       + F(i, ind-1, cuts, dp)    // solve left part
+                                                                                                                                                                                                                                              + F(ind+1, j, cuts, dp);   // solve right part
+                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                          // Take minimum among all possible first cuts
+                                                                                                                                                                                                                                                                      mini = min(mini, cost);
+                                                                                                                                                                                                                                                                              }
+
+                                                                                                                                                                                                                                                                                      // Store result in dp table before returning
+                                                                                                                                                                                                                                                                                              // This avoids recomputation later
+                                                                                                                                                                                                                                                                                                      return dp[i][j] = mini;
+                                                                                                                                                                                                                                                                                                          }
+
+                                                                                                                                                                                                                                                                                                              // Main function that user calls
+                                                                                                                                                                                                                                                                                                                  int minCost(int n, vector<int>& cuts) {
+
+                                                                                                                                                                                                                                                                                                                          // Number of cuts given
+                                                                                                                                                                                                                                                                                                                                  int c = cuts.size();
+
+                                                                                                                                                                                                                                                                                                                                          // Add right boundary of stick (length n)
+                                                                                                                                                                                                                                                                                                                                                  cuts.push_back(n);
+
+                                                                                                                                                                                                                                                                                                                                                          // Add left boundary of stick (0)
+                                                                                                                                                                                                                                                                                                                                                                  cuts.insert(cuts.begin(), 0);
+
+                                                                                                                                                                                                                                                                                                                                                                          // Sort the cuts array so that boundaries and cuts are in order
+                                                                                                                                                                                                                                                                                                                                                                                  sort(cuts.begin(), cuts.end());
+
+                                                                                                                                                                                                                                                                                                                                                                                          // Create DP table of size (c+2) x (c+2)
+                                                                                                                                                                                                                                                                                                                                                                                                  // We use c+2 because we added 0 and n
+                                                                                                                                                                                                                                                                                                                                                                                                          // Initialize all values with -1 (means not calculated yet)
+                                                                                                                                                                                                                                                                                                                                                                                                                  vector<vector<int>> dp(c+2, vector<int>(c+2, -1));
+
+                                                                                                                                                                                                                                                                                                                                                                                                                          // Start solving from first real cut (1)
+                                                                                                                                                                                                                                                                                                                                                                                                                                  // to last real cut (c)
+                                                                                                                                                                                                                                                                                                                                                                                                                                          return F(1, c, cuts, dp);
+                                                                                                                                                                                                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                                                                                                                                                                                                              };
