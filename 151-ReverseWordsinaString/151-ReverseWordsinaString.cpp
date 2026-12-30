@@ -1,4 +1,4 @@
-// Last updated: 12/30/2026, 10:18:25 PM
+// Last updated: 12/30/2026, 10:21:57 PM
 1class Solution {
 2public:
 3    // Helper function to reverse characters from index left to right
@@ -33,21 +33,22 @@
 32
 33            while (i < n && s[i] != ' ') {
 34                s[right] = s[i];
-35                right++;
-36                i++;
+35                i++;
+36                right++;
 37            }
 38
 39            reverseRange(s, left, right - 1);
 40
-41            s[right++] = ' ';
-42
-43            left = right;
-44        }
-45
-46        if (right > 0) {
-47            s.resize(right - 1);
-48        }
-49
-50        return s;
-51    }
-52};
+41            s[right] = ' ';
+42            right++;
+43
+44            left = right;
+45        }
+46
+47        if (right > 0) {
+48            s.resize(right - 1);
+49        }
+50
+51        return s;
+52    }
+53};
